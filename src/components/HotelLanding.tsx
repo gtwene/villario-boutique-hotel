@@ -1,5 +1,6 @@
 'use client';
 
+import { MotionConfig } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import { AboutSection } from './AboutSection';
 import { BookingModal } from './BookingModal';
@@ -46,7 +47,7 @@ export function HotelLanding() {
   }, []);
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <Navbar onOpenModal={openModal} />
       <HeroSection onOpenModal={openModal} />
       <main>
@@ -69,6 +70,6 @@ export function HotelLanding() {
         onClose={closeModal}
       />
       <Lightbox src={lightboxSrc} onClose={() => setLightboxSrc(null)} />
-    </>
+    </MotionConfig>
   );
 }

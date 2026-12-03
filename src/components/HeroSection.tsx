@@ -1,14 +1,30 @@
 'use client';
 
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { useRef } from 'react';
+import { LUXURY_EASE } from './MotionPrimitives';
+
 interface HeroSectionProps {
   onOpenModal: (mode: 'booking' | 'contact', suiteName?: string) => void;
 }
 
 export function HeroSection({ onOpenModal }: HeroSectionProps) {
+  const heroRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
+
+  const videoScale = useTransform(scrollYProgress, [0, 1], [1, 1.14]);
+  const videoY = useTransform(scrollYProgress, [0, 1], [0, 80]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
+  const contentY = useTransform(scrollYProgress, [0, 1], [0, -48]);
+
   return (
-    <header id="home" className="editorial-hero">
-      <video
+    <header ref={heroRef} id="home" className="editorial-hero">
+      <motion.video
         className="editorial-hero-bg"
+        style={{ scale: videoScale, y: videoY }}
         autoPlay
         loop
         muted
@@ -17,12 +33,20 @@ export function HeroSection({ onOpenModal }: HeroSectionProps) {
         aria-hidden="true"
       >
         <source src="/assets/hero-bg.mp4" type="video/mp4" />
-      </video>
+      </motion.video>
       <div className="editorial-hero-overlay" aria-hidden="true" />
 
-      <div className="editorial-hero-content">
+      <motion.div
+        className="editorial-hero-content"
+        style={{ opacity: contentOpacity, y: contentY }}
+      >
         <div className="hero-bottom-left">
-          <div className="hero-location">
+          <motion.div
+            className="hero-location"
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.15, ease: LUXURY_EASE }}
+          >
             <svg
               width="16"
               height="16"
@@ -38,20 +62,43 @@ export function HeroSection({ onOpenModal }: HeroSectionProps) {
               <circle cx="12" cy="10" r="3" />
             </svg>
             <span>Based in Ghana</span>
-          </div>
+          </motion.div>
 
           <div className="hero-headline-row">
             <h1 className="editorial-hero-title">
-              Modern Comfort,
-              <br />
-              Timeless Style
+              <span className="hero-line-mask">
+                <motion.span
+                  className="hero-line-inner"
+                  initial={{ y: '105%', opacity: 0 }}
+                  animate={{ y: '0%', opacity: 1 }}
+                  transition={{ duration: 0.9, delay: 0.25, ease: LUXURY_EASE }}
+                >
+                  Modern Comfort,
+                </motion.span>
+              </span>
+              <span className="hero-line-mask">
+                <motion.span
+                  className="hero-line-inner"
+                  initial={{ y: '105%', opacity: 0 }}
+                  animate={{ y: '0%', opacity: 1 }}
+                  transition={{ duration: 0.9, delay: 0.38, ease: LUXURY_EASE }}
+                >
+                  Timeless Style
+                </motion.span>
+              </span>
             </h1>
-            <a
+
+            <motion.a
               href="#about"
               className="hero-scroll-circle"
               aria-label="Scroll to About section"
+              initial={{ scale: 0.6, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 0.7, delay: 0.55, ease: LUXURY_EASE }}
+              whileHover={{ scale: 1.08 }}
+              whileTap={{ scale: 0.95 }}
             >
-              <svg
+              <motion.svg
                 width="20"
                 height="20"
                 viewBox="0 0 24 24"
@@ -61,17 +108,28 @@ export function HeroSection({ onOpenModal }: HeroSectionProps) {
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 aria-hidden="true"
+                animate={{ y: [0, 4, 0] }}
+                transition={{
+                  duration: 2.2,
+                  repeat: Infinity,
+                  ease: 'easeInOut',
+                }}
               >
                 <line x1="12" y1="5" x2="12" y2="19" />
                 <polyline points="19 12 12 19 5 12" />
-              </svg>
-            </a>
+              </motion.svg>
+            </motion.a>
           </div>
         </div>
 
-        <button
+        <motion.button
           type="button"
           className="hero-floating-card"
+          initial={{ opacity: 0, y: 40, scale: 0.94 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.9, delay: 0.48, ease: LUXURY_EASE }}
+          whileHover={{ y: -6, scale: 1.02 }}
+          whileTap={{ scale: 0.98 }}
           onClick={() => onOpenModal('booking', 'Courtyard Sanctuary')}
           aria-label="Explore Courtyard Sanctuary Suite"
         >
@@ -84,8 +142,8 @@ export function HeroSection({ onOpenModal }: HeroSectionProps) {
           <span className="hero-floating-caption">
             &ldquo;Views Worth Remembering&rdquo;
           </span>
-        </button>
-      </div>
+        </motion.button>
+      </motion.div>
     </header>
   );
 }

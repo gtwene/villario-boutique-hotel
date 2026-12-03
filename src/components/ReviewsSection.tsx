@@ -1,17 +1,32 @@
+'use client';
+
+import { motion } from 'framer-motion';
 import { REVIEWS } from '@/data/hotelData';
+import {
+  FadeUp,
+  LUXURY_EASE,
+  StaggerGroup,
+  staggerItemVariants,
+} from './MotionPrimitives';
 
 export function ReviewsSection() {
   return (
     <section id="reviews" className="section reviews-section">
       <div className="container">
-        <div className="section-header">
+        <FadeUp className="section-header">
           <span className="pill-badge">04 / GUEST REFLECTIONS</span>
           <h2 className="section-title">Words from Our Guests</h2>
-        </div>
+        </FadeUp>
 
-        <div className="reviews-grid">
+        <StaggerGroup className="reviews-grid" stagger={0.14}>
           {REVIEWS.map((review) => (
-            <blockquote key={review.author} className="review-card">
+            <motion.blockquote
+              key={review.author}
+              className="review-card"
+              variants={staggerItemVariants}
+              whileHover={{ y: -6 }}
+              transition={{ duration: 0.35, ease: LUXURY_EASE }}
+            >
               <div className="review-stars" aria-label="5 out of 5 stars">
                 ★★★★★
               </div>
@@ -20,9 +35,9 @@ export function ReviewsSection() {
                 <strong>{review.author}</strong>
                 <span>{review.stayInfo}</span>
               </footer>
-            </blockquote>
+            </motion.blockquote>
           ))}
-        </div>
+        </StaggerGroup>
       </div>
     </section>
   );
