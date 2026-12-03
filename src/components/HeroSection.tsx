@@ -7,11 +7,17 @@ interface HeroSectionProps {
 export function HeroSection({ onOpenModal }: HeroSectionProps) {
   return (
     <header id="home" className="editorial-hero">
-      <img
-        src="/assets/hero-courtyard.jpg"
-        alt="Villa Rio Boutique Hotel sunlit arched courtyard"
+      <video
         className="editorial-hero-bg"
-      />
+        autoPlay
+        loop
+        muted
+        playsInline
+        poster="/assets/hero-courtyard.jpg"
+        aria-hidden="true"
+      >
+        <source src="/assets/hero-bg.mp4" type="video/mp4" />
+      </video>
       <div className="editorial-hero-overlay" aria-hidden="true" />
 
       <div className="editorial-hero-content">
