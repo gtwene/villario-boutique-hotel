@@ -33,14 +33,28 @@ export function Lightbox({ src, onClose }: LightboxProps) {
           >
             &times;
           </button>
-          <motion.img
-            src={src}
-            alt="Expanded gallery view"
-            initial={{ opacity: 0, scale: 0.92 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.94 }}
-            transition={{ duration: 0.35, ease: LUXURY_EASE }}
-          />
+          {src.endsWith('.mp4') ? (
+            <motion.video
+              src={src}
+              controls
+              autoPlay
+              loop
+              playsInline
+              initial={{ opacity: 0, scale: 0.92 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.94 }}
+              transition={{ duration: 0.35, ease: LUXURY_EASE }}
+            />
+          ) : (
+            <motion.img
+              src={src}
+              alt="Expanded gallery view"
+              initial={{ opacity: 0, scale: 0.92 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.94 }}
+              transition={{ duration: 0.35, ease: LUXURY_EASE }}
+            />
+          )}
         </motion.div>
       )}
     </AnimatePresence>

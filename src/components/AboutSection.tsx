@@ -100,13 +100,17 @@ export function AboutSection({
             whileInView={{ opacity: 1, clipPath: 'inset(0% 0 0 0)' }}
             viewport={VIEWPORT_ONCE}
             transition={{ duration: 0.95, delay: 0.2, ease: LUXURY_EASE }}
-            onClick={() => onOpenLightbox('/assets/hero-courtyard.jpg')}
+            onClick={() => onOpenLightbox('/assets/about-showcase.mp4')}
           >
-            <img
-              src="/assets/hero-courtyard.jpg"
-              alt="Central palm courtyard"
-              loading="lazy"
-            />
+            <video
+              autoPlay
+              loop
+              muted
+              playsInline
+              poster="/assets/hero-courtyard.jpg"
+            >
+              <source src="/assets/about-showcase.mp4" type="video/mp4" />
+            </video>
           </motion.figure>
 
           <motion.figure
