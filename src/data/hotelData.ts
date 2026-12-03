@@ -50,11 +50,10 @@ export const CONCIERGE_CONTACT = {
 } as const;
 
 export const NAV_ITEMS = [
-  { href: '#home', id: 'home', label: 'HOME' },
-  { href: '#suites', id: 'suites', label: 'SUITES' },
+  { href: '#rooms', id: 'rooms', label: 'ROOMS' },
+  { href: '#about', id: 'about', label: 'ABOUT' },
   { href: '#dining', id: 'dining', label: 'DINING' },
-  { href: '#gallery', id: 'gallery', label: 'GALLERY' },
-  { href: '#reviews', id: 'reviews', label: 'REVIEWS' },
+  { href: '#events', id: 'events', label: 'EVENTS' },
 ] as const;
 
 export const HERO_THUMBS: HeroThumb[] = [
@@ -81,28 +80,28 @@ export const HERO_THUMBS: HeroThumb[] = [
 export const HERO_SLIDES: HeroSlide[] = [
   {
     src: '/assets/hero-courtyard.jpg',
-    alt: 'Villario Boutique Hotel sunlit arched courtyard with palms and lanterns',
+    alt: 'Villa Rio Boutique Hotel sunlit arched courtyard with palms and lanterns',
     number: '01/',
     labelLine1: 'AUTHENTIC',
     labelLine2: 'SANCTUARY',
   },
   {
     src: '/assets/luxury-suite.jpg',
-    alt: 'Villario Boutique Hotel serene linen canopy suite',
+    alt: 'Villa Rio Boutique Hotel serene linen canopy suite',
     number: '02/',
     labelLine1: 'SERENE',
     labelLine2: 'SUITES',
   },
   {
     src: '/assets/dining-terrace.jpg',
-    alt: 'Villario Boutique Hotel candlelit rooftop dining terrace',
+    alt: 'Villa Rio Boutique Hotel candlelit rooftop dining terrace',
     number: '03/',
     labelLine1: 'CANDLELIT',
     labelLine2: 'TERRACE',
   },
   {
     src: '/assets/courtyard-lounge.jpg',
-    alt: 'Villario Boutique Hotel evening terrace arches',
+    alt: 'Villa Rio Boutique Hotel evening terrace arches',
     number: '04/',
     labelLine1: 'TIMELESS',
     labelLine2: 'ARCHITECTURE',
@@ -129,9 +128,9 @@ export const SUITES: SuiteItem[] = [
       'Expansive double-arch living salon overlooking the central courtyard palms, paired with bespoke brass lanterns.',
   },
   {
-    name: 'Villario Penthouse',
+    name: 'Villa Rio Penthouse',
     image: '/assets/courtyard-lounge.jpg',
-    imageAlt: 'The Villario Terrace Residence',
+    imageAlt: 'The Villa Rio Terrace Residence',
     rate: 'FROM GH₵ 7,800 / NIGHT',
     meta: '110 SQM • ROOFTOP PLUNGE',
     description:
@@ -185,7 +184,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
 export const REVIEWS: ReviewItem[] = [
   {
     quote:
-      '“Stepping through the arched doorway into Villario feels like entering another world. The silence of the palm courtyard and the warmth of the staff made our stay unforgettable.”',
+      '“Stepping through the arched doorway into Villa Rio feels like entering another world. The silence of the palm courtyard and the warmth of the staff made our stay unforgettable.”',
     author: 'ELENA & MARC V.',
     stayInfo: 'Courtyard Sanctuary • October',
   },
@@ -193,7 +192,7 @@ export const REVIEWS: ReviewItem[] = [
     quote:
       '“Every detail—from the hand-woven linens to the brass lanterns glowing on the rooftop at dinner—exudes understated luxury. Truly a hidden gem.”',
     author: 'SOPHIE LAURENT',
-    stayInfo: 'Villario Penthouse • September',
+    stayInfo: 'Villa Rio Penthouse • September',
   },
   {
     quote:

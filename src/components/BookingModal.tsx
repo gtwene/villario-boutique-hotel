@@ -30,20 +30,20 @@ export function BookingModal({
   const activeSuite = SUITES.find((s) => s.name === selectedSuite) ?? SUITES[0];
 
   const whatsappMessage = isContact
-    ? 'Hello Villario Boutique Hotel, I would like to get in touch with the concierge.'
-    : `Hello Villario Boutique Hotel, I would like to reserve the ${activeSuite.name} (${activeSuite.rate}).`;
+    ? 'Hello Villa Rio Boutique Hotel, I would like to get in touch with the concierge.'
+    : `Hello Villa Rio Boutique Hotel, I would like to reserve the ${activeSuite.name} (${activeSuite.rate}).`;
 
   const whatsappHref = `https://wa.me/${CONCIERGE_CONTACT.whatsappNumber}?text=${encodeURIComponent(
     whatsappMessage
   )}`;
 
   const emailSubject = isContact
-    ? 'Concierge Inquiry — Villario Boutique Hotel'
+    ? 'Concierge Inquiry — Villa Rio Boutique Hotel'
     : `Suite Reservation Request — ${activeSuite.name}`;
 
   const emailBody = isContact
-    ? 'Hello Villario Concierge,\n\nI would like to inquire about...'
-    : `Hello Villario Concierge,\n\nI would like to reserve the ${activeSuite.name}.\nPreferred dates:\nNumber of guests:\n`;
+    ? 'Hello Villa Rio Concierge,\n\nI would like to inquire about...'
+    : `Hello Villa Rio Concierge,\n\nI would like to reserve the ${activeSuite.name}.\nPreferred dates:\nNumber of guests:\n`;
 
   const mailtoHref = `mailto:${CONCIERGE_CONTACT.email}?subject=${encodeURIComponent(
     emailSubject
@@ -75,7 +75,7 @@ export function BookingModal({
           {isContact ? 'CONCIERGE DESK' : 'DIRECT RESERVATION'}
         </span>
         <h3 className="modal-title">
-          {isContact ? 'CONTACT VILLARIO' : 'RESERVE YOUR STAY'}
+          {isContact ? 'CONTACT VILLA RIO' : 'RESERVE YOUR STAY'}
         </h3>
         <p className="modal-intro">
           {isContact

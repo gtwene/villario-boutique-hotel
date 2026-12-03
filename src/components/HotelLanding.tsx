@@ -1,12 +1,14 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { AboutSection } from './AboutSection';
 import { BookingModal } from './BookingModal';
 import { DiningSection } from './DiningSection';
 import { Footer } from './Footer';
 import { GallerySection } from './GallerySection';
 import { HeroSection } from './HeroSection';
 import { Lightbox } from './Lightbox';
+import { Navbar } from './Navbar';
 import { ReviewsSection } from './ReviewsSection';
 import { SuitesSection } from './SuitesSection';
 
@@ -45,8 +47,13 @@ export function HotelLanding() {
 
   return (
     <>
+      <Navbar onOpenModal={openModal} />
       <HeroSection onOpenModal={openModal} />
       <main>
+        <AboutSection
+          onContactClick={() => openModal('contact')}
+          onOpenLightbox={(src) => setLightboxSrc(src)}
+        />
         <SuitesSection
           onReserveSuite={(suiteName) => openModal('booking', suiteName)}
         />

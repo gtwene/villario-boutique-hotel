@@ -12,15 +12,15 @@ export function DiningSection({ onReserveTable }: DiningSectionProps) {
           <div className="dining-image-frame">
             <img
               src="/assets/dining-terrace.jpg"
-              alt="Candlelit rooftop dining terrace at Villario Boutique Hotel"
+              alt="Candlelit rooftop dining terrace at Villa Rio Boutique Hotel"
               loading="lazy"
             />
           </div>
         </div>
 
         <div className="dining-content">
-          <span className="section-eyebrow">02 / CULINARY EXPERIENCE</span>
-          <h2 className="section-title">CANDLELIT ROOFTOP DINING</h2>
+          <span className="pill-badge">02 / CULINARY EXPERIENCE</span>
+          <h2 className="section-title">Candlelit Rooftop Dining</h2>
           <p className="section-desc">
             As dusk settles over the arches, our rooftop terrace comes alive with pierced
             brass lanterns and seasonal coastal-Mediterranean cuisine crafted from local
@@ -36,8 +36,8 @@ export function DiningSection({ onReserveTable }: DiningSectionProps) {
             ))}
           </ul>
 
-          <button type="button" className="btn-bronze" onClick={onReserveTable}>
-            RESERVE A TABLE
+          <button type="button" className="btn-dark" onClick={onReserveTable}>
+            Reserve a Table
           </button>
         </div>
       </div>

@@ -1,12 +1,17 @@
 interface BrandMonogramProps {
-  className?: string;
+  showWordmark?: boolean;
 }
 
-export function BrandMonogram({ className = '' }: BrandMonogramProps) {
+export function BrandMonogram({ showWordmark = true }: BrandMonogramProps) {
   return (
-    <>
-      <span className={`monogram-accent ${className}`.trim()} />
-      <span className="monogram-letter">V</span>
-    </>
+    <span className="brand-lockup">
+      <span className="brand-logo-badge">
+        <img
+          src="/assets/villa-rio-logo.png"
+          alt="Villa Rio Boutique Hotel logo"
+        />
+      </span>
+      {showWordmark && <span className="brand-name">Villa Rio</span>}
+    </span>
   );
 }

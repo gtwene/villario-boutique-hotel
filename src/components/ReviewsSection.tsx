@@ -5,8 +5,8 @@ export function ReviewsSection() {
     <section id="reviews" className="section reviews-section">
       <div className="container">
         <div className="section-header">
-          <span className="section-eyebrow">04 / GUEST REFLECTIONS</span>
-          <h2 className="section-title">WORDS FROM OUR GUESTS</h2>
+          <span className="pill-badge">04 / GUEST REFLECTIONS</span>
+          <h2 className="section-title">Words from Our Guests</h2>
         </div>
 
         <div className="reviews-grid">

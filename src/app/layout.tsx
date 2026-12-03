@@ -1,10 +1,14 @@
 import type { Metadata } from 'next';
-import { Cormorant_Garamond, Inter, Jost } from 'next/font/google';
+import {
+  Cormorant_Garamond,
+  Inter,
+  Plus_Jakarta_Sans,
+} from 'next/font/google';
 import './globals.css';
 
-const jost = Jost({
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  weight: ['200', '300', '400', '500'],
+  weight: ['300', '400', '500', '600'],
   variable: '--font-display',
 });
 
@@ -22,9 +26,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: 'Villario Boutique Hotel — Your Sanctuary of Timeless Serenity',
+  title: 'Villa Rio Boutique Hotel — Modern Comfort, Timeless Style',
   description:
-    'Villario Boutique Hotel — an intimate architectural sanctuary of sunlit courtyards, private suites, and candlelit rooftop dining.',
+    'Villa Rio Boutique Hotel — ... Run and tell them what you have seen. Modern comfort, timeless style, sunlit sanctuaries, and candlelit rooftop dining.',
 };
 
 export default function RootLayout({
@@ -35,7 +39,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${jost.variable} ${cormorant.variable} ${inter.variable}`}
+      className={`${plusJakarta.variable} ${cormorant.variable} ${inter.variable}`}
     >
       <body>{children}</body>
     </html>

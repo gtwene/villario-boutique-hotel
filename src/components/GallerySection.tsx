@@ -6,11 +6,11 @@ interface GallerySectionProps {
 
 export function GallerySection({ onOpenLightbox }: GallerySectionProps) {
   return (
-    <section id="gallery" className="section gallery-section">
+    <section id="events" className="section gallery-section">
       <div className="container">
         <div className="section-header">
-          <span className="section-eyebrow">03 / VISUAL JOURNAL</span>
-          <h2 className="section-title">MOMENTS AT VILLARIO</h2>
+          <span className="pill-badge">03 / EVENTS &amp; MOMENTS</span>
+          <h2 className="section-title">Moments at Villa Rio</h2>
         </div>
 
         <div className="gallery-grid">
