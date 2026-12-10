@@ -18,7 +18,7 @@ export default function HomePage() {
       <SuitesSection />
       <DiningSection />
       <GallerySection />
-      <PhotoGallery />
+      <PhotoGallery preview />
       <GuestInfoSection />
     </>
   );

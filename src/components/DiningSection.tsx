@@ -27,7 +27,7 @@ export function DiningSection() {
             transition={{ duration: 1, ease: LUXURY_EASE }}
           >
             <Image
-              src="/photos/img_1752.jpg"
+              src="/photos/img_1799.jpg"
               alt="Dining at Villa Rio Boutique Hotel"
               width={800}
               height={1000}

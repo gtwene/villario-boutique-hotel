@@ -29,9 +29,27 @@ export const CONCIERGE_CONTACT = {
   phoneDisplay: '024 859 9986',
   phoneHref: 'tel:+233248599986',
   whatsappNumber: '233248599986',
-  email: 'bartplangefrederick@gmail.com',
+  email: 'reservations@villarioboutiquehotelgh.com',
   hours: 'Open 24/7',
 } as const;
+
+export const SOCIAL_LINKS = [
+  {
+    name: 'TikTok',
+    id: 'tiktok',
+    href: 'https://www.tiktok.com/@villario_boutiquehotel?_r=1&_t=ZS-9C1guzh8iQw',
+  },
+  {
+    name: 'Instagram',
+    id: 'instagram',
+    href: 'https://www.instagram.com/villario_boutiquehotel?hvrq=MTBrejgxN2s4cW9scg==',
+  },
+  {
+    name: 'Facebook',
+    id: 'facebook',
+    href: 'https://www.facebook.com/share/1DB1Gd6LqJ/',
+  },
+] as const;
 
 export const NAV_ITEMS = [
   { href: '/about', id: 'about', label: 'ABOUT' },

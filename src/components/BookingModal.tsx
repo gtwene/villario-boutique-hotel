@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
-import { CONCIERGE_CONTACT, SUITES } from '@/data/hotelData';
+import { CONCIERGE_CONTACT, SOCIAL_LINKS, SUITES } from '@/data/hotelData';
 import { LUXURY_EASE } from './MotionPrimitives';
 
 interface BookingModalProps {
@@ -167,6 +167,23 @@ export function BookingModal({
                 <span className="contact-detail-label">CONTACT HOURS</span>
                 <span className="contact-detail-value">
                   {CONCIERGE_CONTACT.hours}
+                </span>
+              </div>
+
+              <div className="contact-detail-row">
+                <span className="contact-detail-label">SOCIAL</span>
+                <span className="modal-social-links">
+                  {SOCIAL_LINKS.map((social) => (
+                    <a
+                      key={social.id}
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="modal-social-link"
+                    >
+                      {social.name}
+                    </a>
+                  ))}
                 </span>
               </div>
             </div>

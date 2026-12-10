@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from 'framer-motion';
 import Image from 'next/image';
+import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   GALLERY_CATEGORIES,
@@ -14,15 +15,27 @@ type Filter = 'All' | GalleryCategory;
 
 const FILTERS: Filter[] = ['All', ...GALLERY_CATEGORIES];
 
-export function PhotoGallery() {
+const PREVIEW_IDS = [1760, 1763, 1777, 1842, 1694, 1857, 1799, 1749];
+
+interface PhotoGalleryProps {
+  preview?: boolean;
+}
+
+export function PhotoGallery({ preview = false }: PhotoGalleryProps) {
   const [filter, setFilter] = useState<Filter>('All');
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const [direction, setDirection] = useState(1);
 
-  const visible = useMemo(
-    () => (filter === 'All' ? PHOTOS : PHOTOS.filter((ph) => ph.category === filter)),
-    [filter]
-  );
+  const visible = useMemo(() => {
+    if (preview) {
+      return PREVIEW_IDS.map((id) =>
+        PHOTOS.find((ph) => ph.src === `/photos/img_${id}.jpg`)
+      ).filter((ph): ph is (typeof PHOTOS)[number] => Boolean(ph));
+    }
+    return filter === 'All'
+      ? PHOTOS
+      : PHOTOS.filter((ph) => ph.category === filter);
+  }, [filter, preview]);
 
   const close = useCallback(() => setOpenIndex(null), []);
 
@@ -60,43 +73,47 @@ export function PhotoGallery() {
           <span className="pill-badge">04 / GALLERY</span>
           <h2 className="section-title">A Look Inside Villa Rio</h2>
           <p className="section-desc">
-            Browse {PHOTOS.length} photos of our rooms, lounges, dining areas and grounds.
+            {preview
+              ? 'A curated preview of our rooms, lounges, dining areas and grounds.'
+              : `Browse ${PHOTOS.length} photos of our rooms, lounges, dining areas and grounds.`}
           </p>
         </FadeUp>
 
-        <FadeUp delay={0.1}>
-          <div className="gallery-filters" role="tablist">
-            {FILTERS.map((f) => {
-              const count =
-                f === 'All'
-                  ? PHOTOS.length
-                  : PHOTOS.filter((ph) => ph.category === f).length;
-              return (
-                <button
-                  key={f}
-                  type="button"
-                  role="tab"
-                  aria-selected={filter === f}
-                  className={`filter-chip${filter === f ? ' active' : ''}`}
-                  onClick={() => setFilter(f)}
-                >
-                  {filter === f && (
-                    <motion.span
-                      layoutId="filter-chip-bg"
-                      className="filter-chip-bg"
-                      transition={{ type: 'spring', stiffness: 400, damping: 34 }}
-                    />
-                  )}
-                  <span className="filter-chip-label">
-                    {f} <em>{count}</em>
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </FadeUp>
+        {!preview && (
+          <FadeUp delay={0.1}>
+            <div className="gallery-filters" role="tablist">
+              {FILTERS.map((f) => {
+                const count =
+                  f === 'All'
+                    ? PHOTOS.length
+                    : PHOTOS.filter((ph) => ph.category === f).length;
+                return (
+                  <button
+                    key={f}
+                    type="button"
+                    role="tab"
+                    aria-selected={filter === f}
+                    className={`filter-chip${filter === f ? ' active' : ''}`}
+                    onClick={() => setFilter(f)}
+                  >
+                    {filter === f && (
+                      <motion.span
+                        layoutId="filter-chip-bg"
+                        className="filter-chip-bg"
+                        transition={{ type: 'spring', stiffness: 400, damping: 34 }}
+                      />
+                    )}
+                    <span className="filter-chip-label">
+                      {f} <em>{count}</em>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </FadeUp>
+        )}
 
-        <motion.div key={filter} className="masonry" layout>
+        <motion.div key={preview ? 'preview' : filter} className="masonry" layout>
           {visible.map((photo, i) => (
             <motion.button
               key={photo.src}
@@ -132,6 +149,14 @@ export function PhotoGallery() {
             </motion.button>
           ))}
         </motion.div>
+
+        {preview && (
+          <FadeUp delay={0.12} className="gallery-view-more">
+            <Link href="/gallery" className="btn-dark">
+              View More
+            </Link>
+          </FadeUp>
+        )}
       </div>
 
       <AnimatePresence>

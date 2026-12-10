@@ -4,6 +4,7 @@ import {
   Inter,
   Plus_Jakarta_Sans,
 } from 'next/font/google';
+import Script from 'next/script';
 import './globals.css';
 import { SiteShell } from '@/components/SiteShell';
 
@@ -43,6 +44,17 @@ export default function RootLayout({
       className={`${plusJakarta.variable} ${cormorant.variable} ${inter.variable}`}
     >
       <body>
+        <Script
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-PPG2TBB4"
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+          `}
+        </Script>
         <SiteShell>{children}</SiteShell>
       </body>
     </html>
