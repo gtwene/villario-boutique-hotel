@@ -81,7 +81,7 @@ export const SUITES: SuiteItem[] = [
   },
   {
     name: 'Junior Suite',
-    image: '/photos/img_1777.jpg',
+    image: '/photos/img_1731.jpg',
     imageAlt: 'Junior Suite at Villa Rio Boutique Hotel',
     rate: 'GH₵ 2,500 / NIGHT',
     meta: 'ENSUITE • GARDEN VIEW • COMPLIMENTARY EXTRAS',

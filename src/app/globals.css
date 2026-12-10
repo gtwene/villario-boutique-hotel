@@ -1051,7 +1051,27 @@ a {
   font-size: 0.88rem;
   color: #ffffff;
   text-align: right;
+  min-width: 0;
+  overflow-wrap: anywhere;
   transition: color 0.2s ease;
+}
+
+@media (max-width: 520px) {
+  .modal-panel {
+    padding: 26px 20px;
+  }
+
+  .contact-detail-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .contact-detail-value,
+  .modal-social-links {
+    text-align: left;
+    justify-content: flex-start;
+  }
 }
 
 a.contact-detail-value:hover {
