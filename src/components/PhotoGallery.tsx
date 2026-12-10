@@ -1,6 +1,7 @@
 'use client';
 
 import { AnimatePresence, motion } from 'framer-motion';
+import Image from 'next/image';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   GALLERY_CATEGORIES,
@@ -115,7 +116,15 @@ export function PhotoGallery() {
               }}
               aria-label={`Open photo: ${photo.alt}`}
             >
-              <img src={photo.src} alt={photo.alt} loading="lazy" />
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                width={600}
+                height={450}
+                sizes="(max-width: 768px) 50vw, 25vw"
+                style={{ width: '100%', height: 'auto' }}
+                loading="lazy"
+              />
               <span className="masonry-caption">
                 <span>{photo.category}</span>
                 {photo.alt}

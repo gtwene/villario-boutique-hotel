@@ -1,6 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import Image from 'next/image';
 import { DINING_HIGHLIGHTS } from '@/data/hotelData';
 import { useSite } from './SiteShell';
 import {
@@ -25,9 +26,12 @@ export function DiningSection() {
             viewport={VIEWPORT_ONCE}
             transition={{ duration: 1, ease: LUXURY_EASE }}
           >
-            <img
+            <Image
               src="/photos/img_1752.jpg"
               alt="Dining at Villa Rio Boutique Hotel"
+              width={800}
+              height={1000}
+              sizes="(max-width: 1040px) 100vw, 45vw"
               loading="lazy"
             />
           </motion.div>

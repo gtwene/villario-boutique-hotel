@@ -1,6 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import Image from 'next/image';
 import { EVENT_TYPES, GALLERY_ITEMS } from '@/data/hotelData';
 import { useSite } from './SiteShell';
 import {
@@ -45,7 +46,14 @@ export function GallerySection() {
                 transition={{ duration: 0.35, ease: LUXURY_EASE }}
                 onClick={() => onOpenLightbox(item.src)}
               >
-                <img src={item.src} alt={item.alt} loading="lazy" />
+                <Image
+                  src={item.src}
+                  alt={item.alt}
+                  width={900}
+                  height={650}
+                  sizes="(max-width: 768px) 100vw, (max-width: 1040px) 50vw, 33vw"
+                  loading="lazy"
+                />
                 <figcaption>{item.caption}</figcaption>
               </motion.figure>
             );

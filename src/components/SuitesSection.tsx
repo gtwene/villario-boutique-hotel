@@ -1,6 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import Image from 'next/image';
 import { SUITES } from '@/data/hotelData';
 import { useSite } from './SiteShell';
 import {
@@ -35,7 +36,14 @@ export function SuitesSection() {
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             >
               <div className="suite-image-wrap">
-                <img src={suite.image} alt={suite.imageAlt} loading="lazy" />
+                <Image
+                  src={suite.image}
+                  alt={suite.imageAlt}
+                  width={800}
+                  height={600}
+                  sizes="(max-width: 768px) 100vw, (max-width: 1040px) 50vw, 33vw"
+                  loading="lazy"
+                />
                 <span className="suite-rate">{suite.rate}</span>
               </div>
               <div className="suite-body">

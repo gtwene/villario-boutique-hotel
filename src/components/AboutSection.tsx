@@ -1,6 +1,7 @@
 'use client';
 
 import { motion, useScroll, useTransform } from 'framer-motion';
+import Image from 'next/image';
 import { useRef } from 'react';
 import { useSite } from './SiteShell';
 import { FadeUp, LUXURY_EASE, VIEWPORT_ONCE } from './MotionPrimitives';
@@ -42,7 +43,13 @@ export function AboutSection() {
               transition={{ duration: 0.75, delay: 0.28, ease: LUXURY_EASE }}
               whileHover={{ scale: 1.08, rotate: -2 }}
             >
-              <img src="/photos/img_1761.jpg" alt="Villa Rio hotel exterior" />
+              <Image
+                src="/photos/img_1761.jpg"
+                alt="Villa Rio hotel exterior"
+                width={192}
+                height={120}
+                sizes="96px"
+              />
             </motion.span>{' '}
             Moment
             <br />
@@ -54,7 +61,13 @@ export function AboutSection() {
               transition={{ duration: 0.75, delay: 0.38, ease: LUXURY_EASE }}
               whileHover={{ scale: 1.08, rotate: 2 }}
             >
-              <img src="/photos/img_1766.jpg" alt="Arched terrace at Villa Rio" />
+              <Image
+                src="/photos/img_1766.jpg"
+                alt="Arched terrace at Villa Rio"
+                width={192}
+                height={120}
+                sizes="96px"
+              />
             </motion.span>{' '}
             Embodies Elegance
           </motion.h2>
@@ -82,9 +95,12 @@ export function AboutSection() {
             transition={{ duration: 0.9, delay: 0.1, ease: LUXURY_EASE }}
             onClick={() => onOpenLightbox('/photos/img_1831.jpg')}
           >
-            <img
+            <Image
               src="/photos/img_1831.jpg"
               alt="Guest bedroom at Villa Rio"
+              width={600}
+              height={450}
+              sizes="(max-width: 768px) 100vw, 30vw"
               loading="lazy"
             />
           </motion.figure>
@@ -103,6 +119,7 @@ export function AboutSection() {
               loop
               muted
               playsInline
+              preload="none"
               poster="/photos/img_1760.jpg"
             >
               <source src="/assets/about-showcase.mp4" type="video/mp4" />
@@ -118,9 +135,12 @@ export function AboutSection() {
             transition={{ duration: 0.9, delay: 0.3, ease: LUXURY_EASE }}
             onClick={() => onOpenLightbox('/photos/img_1764.jpg')}
           >
-            <img
+            <Image
               src="/photos/img_1764.jpg"
               alt="Shaded terrace at Villa Rio"
+              width={600}
+              height={450}
+              sizes="(max-width: 768px) 100vw, 30vw"
               loading="lazy"
             />
           </motion.figure>

@@ -1,6 +1,7 @@
 'use client';
 
 import { motion, useScroll, useTransform } from 'framer-motion';
+import Image from 'next/image';
 import { useRef } from 'react';
 import Link from 'next/link';
 import { LUXURY_EASE } from './MotionPrimitives';
@@ -28,6 +29,7 @@ export function HeroSection() {
         loop
         muted
         playsInline
+        preload="metadata"
         poster="/photos/img_1760.jpg"
         aria-hidden="true"
       >
@@ -133,9 +135,13 @@ export function HeroSection() {
           aria-label="Explore the Executive Suite"
         >
           <div className="hero-floating-img-wrap">
-            <img
+            <Image
               src="/photos/img_1760.jpg"
               alt="Villa Rio Boutique Hotel exterior"
+              width={480}
+              height={408}
+              sizes="240px"
+              priority
             />
           </div>
           <span className="hero-floating-caption">
