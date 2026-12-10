@@ -1,7 +1,8 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { GALLERY_ITEMS } from '@/data/hotelData';
+import { EVENT_TYPES, GALLERY_ITEMS } from '@/data/hotelData';
+import { useSite } from './SiteShell';
 import {
   FadeUp,
   LUXURY_EASE,
@@ -9,17 +10,21 @@ import {
   staggerItemVariants,
 } from './MotionPrimitives';
 
-interface GallerySectionProps {
-  onOpenLightbox: (src: string) => void;
-}
-
-export function GallerySection({ onOpenLightbox }: GallerySectionProps) {
+export function GallerySection() {
+  const { openModal, openLightbox } = useSite();
+  const onOpenLightbox = openLightbox;
+  const onEnquire = () => openModal('contact');
   return (
     <section id="events" className="section gallery-section">
       <div className="container">
         <FadeUp className="section-header">
-          <span className="pill-badge">03 / EVENTS &amp; MOMENTS</span>
-          <h2 className="section-title">Moments at Villa Rio</h2>
+          <span className="pill-badge">03 / EVENTS &amp; OCCASIONS</span>
+          <h2 className="section-title">Events &amp; Special Occasions</h2>
+          <p className="section-desc">
+            Host {EVENT_TYPES.join(', ').toLowerCase()} at Villa Rio. We offer a 500-seater
+            outdoor event space and a 60-seater indoor conference facility. Decor, AV
+            equipment, coordination and catering are available on request.
+          </p>
         </FadeUp>
 
         <StaggerGroup className="gallery-grid" stagger={0.1}>
@@ -46,6 +51,17 @@ export function GallerySection({ onOpenLightbox }: GallerySectionProps) {
             );
           })}
         </StaggerGroup>
+
+        <FadeUp delay={0.1}>
+          <button
+            type="button"
+            className="btn-dark"
+            style={{ marginTop: 36 }}
+            onClick={onEnquire}
+          >
+            Enquire About Events
+          </button>
+        </FadeUp>
       </div>
     </section>
   );

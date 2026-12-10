@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { DINING_HIGHLIGHTS } from '@/data/hotelData';
+import { useSite } from './SiteShell';
 import {
   FadeUp,
   LUXURY_EASE,
@@ -10,11 +11,9 @@ import {
   staggerItemVariants,
 } from './MotionPrimitives';
 
-interface DiningSectionProps {
-  onReserveTable: () => void;
-}
-
-export function DiningSection({ onReserveTable }: DiningSectionProps) {
+export function DiningSection() {
+  const { openModal } = useSite();
+  const onReserveTable = () => openModal('contact');
   return (
     <section id="dining" className="section dining-section">
       <div className="container dining-grid">
@@ -27,8 +26,8 @@ export function DiningSection({ onReserveTable }: DiningSectionProps) {
             transition={{ duration: 1, ease: LUXURY_EASE }}
           >
             <img
-              src="/assets/dining-terrace.jpg"
-              alt="Candlelit rooftop dining terrace at Villa Rio Boutique Hotel"
+              src="/photos/img_1752.jpg"
+              alt="Dining at Villa Rio Boutique Hotel"
               loading="lazy"
             />
           </motion.div>
@@ -36,12 +35,12 @@ export function DiningSection({ onReserveTable }: DiningSectionProps) {
 
         <div className="dining-content">
           <FadeUp>
-            <span className="pill-badge">02 / CULINARY EXPERIENCE</span>
-            <h2 className="section-title">Candlelit Rooftop Dining</h2>
+            <span className="pill-badge">02 / DINING</span>
+            <h2 className="section-title">Gastronomic Meals, Your Way</h2>
             <p className="section-desc">
-              As dusk settles over the arches, our rooftop terrace comes alive with pierced
-              brass lanterns and seasonal coastal-Mediterranean cuisine crafted from local
-              organic harvests.
+              Enjoy gastronomic meals for a memorable experience, served privately in your
+              room or shared with friends and family. Our dining is open to external guests
+              as well.
             </p>
           </FadeUp>
 
@@ -64,7 +63,7 @@ export function DiningSection({ onReserveTable }: DiningSectionProps) {
               whileTap={{ scale: 0.97 }}
               onClick={onReserveTable}
             >
-              Reserve a Table
+              Enquire About Dining
             </motion.button>
           </FadeUp>
         </div>

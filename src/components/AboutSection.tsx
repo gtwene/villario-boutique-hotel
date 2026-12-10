@@ -2,17 +2,13 @@
 
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useRef } from 'react';
+import { useSite } from './SiteShell';
 import { FadeUp, LUXURY_EASE, VIEWPORT_ONCE } from './MotionPrimitives';
 
-interface AboutSectionProps {
-  onContactClick: () => void;
-  onOpenLightbox: (src: string) => void;
-}
-
-export function AboutSection({
-  onContactClick,
-  onOpenLightbox,
-}: AboutSectionProps) {
+export function AboutSection() {
+  const { openModal, openLightbox } = useSite();
+  const onContactClick = () => openModal('contact');
+  const onOpenLightbox = openLightbox;
   const sectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -46,7 +42,7 @@ export function AboutSection({
               transition={{ duration: 0.75, delay: 0.28, ease: LUXURY_EASE }}
               whileHover={{ scale: 1.08, rotate: -2 }}
             >
-              <img src="/assets/thumb-1.jpg" alt="Courtyard pool reflection" />
+              <img src="/photos/img_1761.jpg" alt="Villa Rio hotel exterior" />
             </motion.span>{' '}
             Moment
             <br />
@@ -58,7 +54,7 @@ export function AboutSection({
               transition={{ duration: 0.75, delay: 0.38, ease: LUXURY_EASE }}
               whileHover={{ scale: 1.08, rotate: 2 }}
             >
-              <img src="/assets/thumb-3.jpg" alt="Arched poolside sanctuary" />
+              <img src="/photos/img_1766.jpg" alt="Arched terrace at Villa Rio" />
             </motion.span>{' '}
             Embodies Elegance
           </motion.h2>
@@ -84,11 +80,11 @@ export function AboutSection({
             whileInView={{ opacity: 1, clipPath: 'inset(0% 0 0 0)' }}
             viewport={VIEWPORT_ONCE}
             transition={{ duration: 0.9, delay: 0.1, ease: LUXURY_EASE }}
-            onClick={() => onOpenLightbox('/assets/luxury-suite.jpg')}
+            onClick={() => onOpenLightbox('/photos/img_1831.jpg')}
           >
             <img
-              src="/assets/luxury-suite.jpg"
-              alt="Hand-crafted suite interior"
+              src="/photos/img_1831.jpg"
+              alt="Guest bedroom at Villa Rio"
               loading="lazy"
             />
           </motion.figure>
@@ -107,7 +103,7 @@ export function AboutSection({
               loop
               muted
               playsInline
-              poster="/assets/hero-courtyard.jpg"
+              poster="/photos/img_1760.jpg"
             >
               <source src="/assets/about-showcase.mp4" type="video/mp4" />
             </video>
@@ -120,11 +116,11 @@ export function AboutSection({
             whileInView={{ opacity: 1, clipPath: 'inset(0% 0 0 0)' }}
             viewport={VIEWPORT_ONCE}
             transition={{ duration: 0.9, delay: 0.3, ease: LUXURY_EASE }}
-            onClick={() => onOpenLightbox('/assets/dining-terrace.jpg')}
+            onClick={() => onOpenLightbox('/photos/img_1764.jpg')}
           >
             <img
-              src="/assets/dining-terrace.jpg"
-              alt="Evening rooftop dining terrace"
+              src="/photos/img_1764.jpg"
+              alt="Shaded terrace at Villa Rio"
               loading="lazy"
             />
           </motion.figure>

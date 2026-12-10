@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { CONCIERGE_CONTACT } from '@/data/hotelData';
 import { BrandMonogram } from './BrandMonogram';
 
@@ -18,34 +19,35 @@ export function Footer() {
             ... Run and tell them what you have seen.
           </p>
           <p>
-            An intimate sanctuary of modern comfort, timeless architecture, and
-            curated hospitality.
+            A private, serene retreat in Senchi, Akosombo, built around privacy,
+            comfort and security.
           </p>
         </div>
 
         <div className="footer-col">
           <h4>EXPLORE</h4>
-          <a href="#rooms">Rooms &amp; Suites</a>
-          <a href="#about">About Us</a>
-          <a href="#dining">Dining Terrace</a>
-          <a href="#events">Events &amp; Moments</a>
-          <a href="#reviews">Guest Reviews</a>
+          <Link href="/rooms">Rooms &amp; Suites</Link>
+          <Link href="/about">About Us</Link>
+          <Link href="/dining">Dining</Link>
+          <Link href="/events">Events &amp; Occasions</Link>
+          <Link href="/gallery">Gallery</Link>
+          <Link href="/guest-info">Guest Information</Link>
         </div>
 
         <div className="footer-col">
-          <h4>CONCIERGE</h4>
+          <h4>CONTACT &amp; RESERVATIONS</h4>
           <p>{CONCIERGE_CONTACT.address}</p>
           <a href={CONCIERGE_CONTACT.phoneHref}>{CONCIERGE_CONTACT.phoneDisplay}</a>
           <a href={`mailto:${CONCIERGE_CONTACT.email}`}>{CONCIERGE_CONTACT.email}</a>
           <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
-            WhatsApp Concierge
+            WhatsApp Us
           </a>
         </div>
       </div>
 
       <div className="container footer-bottom">
         <span>&copy; 2026 Villa Rio Boutique Hotel. All rights reserved.</span>
-        <span>Modern Comfort, Timeless Style</span>
+        <span>Privacy • Comfort • Security</span>
       </div>
     </footer>
   );

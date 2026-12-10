@@ -5,6 +5,7 @@ import {
   Plus_Jakarta_Sans,
 } from 'next/font/google';
 import './globals.css';
+import { SiteShell } from '@/components/SiteShell';
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -26,9 +27,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: 'Villa Rio Boutique Hotel — Modern Comfort, Timeless Style',
+  title: 'Villa Rio Boutique Hotel — Private Luxury in Senchi, Akosombo',
   description:
-    'Villa Rio Boutique Hotel — ... Run and tell them what you have seen. Modern comfort, timeless style, sunlit sanctuaries, and candlelit rooftop dining.',
+    'Villa Rio Boutique Hotel — a private, serene retreat in Senchi, Akosombo, Ghana. Ensuite rooms and suites, gastronomic meals, and event spaces for up to 500 guests.',
 };
 
 export default function RootLayout({
@@ -41,7 +42,9 @@ export default function RootLayout({
       lang="en"
       className={`${plusJakarta.variable} ${cormorant.variable} ${inter.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        <SiteShell>{children}</SiteShell>
+      </body>
     </html>
   );
 }

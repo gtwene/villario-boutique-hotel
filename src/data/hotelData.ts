@@ -1,18 +1,3 @@
-export interface HeroSlide {
-  src: string;
-  alt: string;
-  number: string;
-  labelLine1: string;
-  labelLine2: string;
-}
-
-export interface HeroThumb {
-  slideIndex: number;
-  src: string;
-  alt: string;
-  ariaLabel: string;
-}
-
 export interface SuiteItem {
   name: string;
   image: string;
@@ -34,170 +19,150 @@ export interface GalleryItem {
   variant?: 'tall' | 'wide';
 }
 
-export interface ReviewItem {
-  quote: string;
-  author: string;
-  stayInfo: string;
+export interface InfoItem {
+  title: string;
+  detail: string;
 }
 
 export const CONCIERGE_CONTACT = {
-  address: '14 Rue des Palmiers, Old Quarter',
-  phoneDisplay: '+212 524 00 48 19',
-  phoneHref: 'tel:+212524004819',
-  whatsappNumber: '212524004819',
-  email: 'concierge@villariohotel.com',
-  hours: 'Available daily • 08:00 – 23:00',
+  address: 'Senchi Ferry Road, Senchi, Akosombo, Eastern Region, Ghana',
+  phoneDisplay: '024 859 9986',
+  phoneHref: 'tel:+233248599986',
+  whatsappNumber: '233248599986',
+  email: 'bartplangefrederick@gmail.com',
+  hours: 'Open 24/7',
 } as const;
 
 export const NAV_ITEMS = [
-  { href: '#rooms', id: 'rooms', label: 'ROOMS' },
-  { href: '#about', id: 'about', label: 'ABOUT' },
-  { href: '#dining', id: 'dining', label: 'DINING' },
-  { href: '#events', id: 'events', label: 'EVENTS' },
+  { href: '/about', id: 'about', label: 'ABOUT' },
+  { href: '/rooms', id: 'rooms', label: 'ROOMS' },
+  { href: '/dining', id: 'dining', label: 'DINING' },
+  { href: '/events', id: 'events', label: 'EVENTS' },
+  { href: '/gallery', id: 'gallery', label: 'GALLERY' },
+  { href: '/guest-info', id: 'info', label: 'GUEST INFO' },
 ] as const;
-
-export const HERO_THUMBS: HeroThumb[] = [
-  {
-    slideIndex: 0,
-    src: '/assets/thumb-1.jpg',
-    alt: 'Sunlit courtyard reflection pool',
-    ariaLabel: 'View Courtyard Sanctuary',
-  },
-  {
-    slideIndex: 1,
-    src: '/assets/thumb-2.jpg',
-    alt: 'Lush palm-lined stone walkway',
-    ariaLabel: 'View Palm Walkway',
-  },
-  {
-    slideIndex: 2,
-    src: '/assets/thumb-3.jpg',
-    alt: 'White-washed arches by the pool',
-    ariaLabel: 'View Arched Poolside',
-  },
-];
-
-export const HERO_SLIDES: HeroSlide[] = [
-  {
-    src: '/assets/hero-courtyard.jpg',
-    alt: 'Villa Rio Boutique Hotel sunlit arched courtyard with palms and lanterns',
-    number: '01/',
-    labelLine1: 'AUTHENTIC',
-    labelLine2: 'SANCTUARY',
-  },
-  {
-    src: '/assets/luxury-suite.jpg',
-    alt: 'Villa Rio Boutique Hotel serene linen canopy suite',
-    number: '02/',
-    labelLine1: 'SERENE',
-    labelLine2: 'SUITES',
-  },
-  {
-    src: '/assets/dining-terrace.jpg',
-    alt: 'Villa Rio Boutique Hotel candlelit rooftop dining terrace',
-    number: '03/',
-    labelLine1: 'CANDLELIT',
-    labelLine2: 'TERRACE',
-  },
-  {
-    src: '/assets/courtyard-lounge.jpg',
-    alt: 'Villa Rio Boutique Hotel evening terrace arches',
-    number: '04/',
-    labelLine1: 'TIMELESS',
-    labelLine2: 'ARCHITECTURE',
-  },
-];
 
 export const SUITES: SuiteItem[] = [
   {
-    name: 'Courtyard Sanctuary',
-    image: '/assets/luxury-suite.jpg',
-    imageAlt: 'The Courtyard Sanctuary Suite',
-    rate: 'FROM GH₵ 4,200 / NIGHT',
-    meta: '58 SQM • PRIVATE PATIO',
+    name: 'Deluxe Single',
+    image: '/photos/img_1842.jpg',
+    imageAlt: 'Deluxe Single room at Villa Rio Boutique Hotel',
+    rate: 'GH₵ 1,000 / NIGHT',
+    meta: '30 SQM • QUEEN BED • GARDEN VIEW',
     description:
-      'King linen canopy bed, carved limestone soaking tub, and direct private access to the palm courtyard.',
+      'An ensuite room with a luxury queen-size bed, hot and cold shower, TV, fridge, coffee machine, AC, fan and Wi-Fi, with a welcome drink on arrival.',
   },
   {
-    name: 'Palm Arch Suite',
-    image: '/assets/hero-courtyard.jpg',
-    imageAlt: 'The Palm Arch Suite',
-    rate: 'FROM GH₵ 5,600 / NIGHT',
-    meta: '74 SQM • ARCHED LOGGIA',
+    name: 'Deluxe Double / Twin',
+    image: '/photos/img_1694.jpg',
+    imageAlt: 'Deluxe Double or Twin room at Villa Rio Boutique Hotel',
+    rate: 'GH₵ 1,200 / NIGHT',
+    meta: '30 SQM • QUEEN OR TWIN BEDS • GARDEN VIEW',
     description:
-      'Expansive double-arch living salon overlooking the central courtyard palms, paired with bespoke brass lanterns.',
+      'Choose a queen bed or twin beds for up to 2 guests, with modern ensuite amenities, a mini bar and a private garden view.',
   },
   {
-    name: 'Villa Rio Penthouse',
-    image: '/assets/courtyard-lounge.jpg',
-    imageAlt: 'The Villa Rio Terrace Residence',
-    rate: 'FROM GH₵ 7,800 / NIGHT',
-    meta: '110 SQM • ROOFTOP PLUNGE',
+    name: 'Junior Suite',
+    image: '/photos/img_1777.jpg',
+    imageAlt: 'Junior Suite at Villa Rio Boutique Hotel',
+    rate: 'GH₵ 2,500 / NIGHT',
+    meta: 'ENSUITE • GARDEN VIEW • COMPLIMENTARY EXTRAS',
     description:
-      'Private rooftop pergola, heated plunge pool, panoramic twilight views, and dedicated personal butler service.',
+      'A more spacious suite with modern amenities, guest bath supplies, a fruit basket and a welcome drink for a memorable stay.',
+  },
+  {
+    name: 'Executive Suite',
+    image: '/photos/img_1813.jpg',
+    imageAlt: 'Executive Suite at Villa Rio Boutique Hotel',
+    rate: 'GH₵ 5,000 / NIGHT',
+    meta: 'OUR FINEST SUITE • GARDEN VIEW',
+    description:
+      'Our most private and luxurious accommodation, with premium ensuite amenities, a mix bar, in-room dining and complimentary welcome extras.',
   },
 ];
 
 export const DINING_HIGHLIGHTS: DiningHighlight[] = [
   {
-    title: 'Morning Courtyard Breakfast',
-    detail:
-      '07:30 – 11:00 • Freshly pressed citrus, warm flatbreads, and single-origin espresso',
+    title: 'Complimentary Continental Breakfast',
+    detail: 'Included with every room rate',
   },
   {
-    title: 'Sunset Aperitivo & Lounge',
-    detail:
-      '17:30 – 19:30 • Botanical infusions and curated vintage cellars beneath the palms',
+    title: '24/7 Room Service',
+    detail: 'Meals and refreshments delivered to your room at any hour',
   },
   {
-    title: 'Tasting Menu Under the Stars',
-    detail:
-      '19:30 – 23:00 • Five-course chef’s table with wood-fired sea bass and saffron',
+    title: 'Open to External Guests',
+    detail: 'Guests visiting from outside the hotel are welcome to dine with us',
   },
 ];
 
 export const GALLERY_ITEMS: GalleryItem[] = [
   {
-    src: '/assets/hero-courtyard.jpg',
-    alt: 'White-washed arched courtyard with palm trees',
-    caption: 'The Main Courtyard',
+    src: '/photos/img_1761.jpg',
+    alt: 'Villa Rio hotel facade and courtyard',
+    caption: 'The Hotel & Courtyard',
     variant: 'tall',
   },
   {
-    src: '/assets/luxury-suite.jpg',
-    alt: 'Sunlit suite bedroom',
-    caption: 'Morning Light in Suite 04',
+    src: '/photos/img_1763.jpg',
+    alt: 'Covered terrace seating at Villa Rio',
+    caption: 'Covered Terrace',
   },
   {
-    src: '/assets/dining-terrace.jpg',
-    alt: 'Evening rooftop dining',
-    caption: 'Twilight Rooftop Terrace',
+    src: '/photos/img_1799.jpg',
+    alt: 'Dining hall at Villa Rio',
+    caption: 'Dining Hall',
   },
   {
-    src: '/assets/courtyard-lounge.jpg',
-    alt: 'Lantern-lit dining colonnade',
-    caption: 'Lantern Colonnade at Dusk',
+    src: '/photos/img_1769.jpg',
+    alt: 'Stone walkway and patio at Villa Rio',
+    caption: 'Walkways & Gardens',
     variant: 'wide',
   },
 ];
 
-export const REVIEWS: ReviewItem[] = [
+export const EVENT_TYPES = [
+  'Weddings',
+  'Engagements',
+  'Birthdays',
+  'Conferences',
+  'Meetings',
+  'Private Dinners',
+] as const;
+
+export const GUEST_INFO: InfoItem[] = [
   {
-    quote:
-      '“Stepping through the arched doorway into Villa Rio feels like entering another world. The silence of the palm courtyard and the warmth of the staff made our stay unforgettable.”',
-    author: 'ELENA & MARC V.',
-    stayInfo: 'Courtyard Sanctuary • October',
+    title: 'Check-in & Check-out',
+    detail:
+      'Check-in from 2:00 PM. Check-out by 12:00 noon. Late check-out is charged at 50% of the room rate.',
   },
   {
-    quote:
-      '“Every detail—from the hand-woven linens to the brass lanterns glowing on the rooftop at dinner—exudes understated luxury. Truly a hidden gem.”',
-    author: 'SOPHIE LAURENT',
-    stayInfo: 'Villa Rio Penthouse • September',
+    title: 'Rates & Inclusions',
+    detail:
+      'All taxes are included in our rates (service charge is not included). Continental breakfast and free Wi-Fi are included.',
   },
   {
-    quote:
-      '“The architecture alone is breathtaking, yet it feels as intimate as a private home. We cannot wait to return next spring.”',
-    author: 'DANIEL K.',
-    stayInfo: 'Palm Arch Suite • November',
+    title: 'Booking & Payment',
+    detail:
+      'Payment is made as you book. We accept cash, Mobile Money (MoMo) and bank transfer.',
+  },
+  {
+    title: 'Cancellation & Changes',
+    detail:
+      'Cancel free of charge up to 72 hours before your arrival date. Reservations can be modified at any time.',
+  },
+  {
+    title: 'Parking & Services',
+    detail:
+      'Free private parking, laundry service and 24/7 room service are available. Walk-in guests are welcome.',
+  },
+  {
+    title: 'Families & Pets',
+    detail: 'Children are welcome. Pets are not allowed.',
+  },
+  {
+    title: 'Getting Here',
+    detail:
+      'Near Royal Senchi Resort and the Adomi Bridge, about 95 km from the airport. Airport pickup and drop-off are available on request.',
   },
 ];

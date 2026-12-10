@@ -2,13 +2,12 @@
 
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useRef } from 'react';
+import Link from 'next/link';
 import { LUXURY_EASE } from './MotionPrimitives';
+import { useSite } from './SiteShell';
 
-interface HeroSectionProps {
-  onOpenModal: (mode: 'booking' | 'contact', suiteName?: string) => void;
-}
-
-export function HeroSection({ onOpenModal }: HeroSectionProps) {
+export function HeroSection() {
+  const { openModal: onOpenModal } = useSite();
   const heroRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -29,7 +28,7 @@ export function HeroSection({ onOpenModal }: HeroSectionProps) {
         loop
         muted
         playsInline
-        poster="/assets/hero-courtyard.jpg"
+        poster="/photos/img_1760.jpg"
         aria-hidden="true"
       >
         <source src="/assets/hero-bg.mp4" type="video/mp4" />
@@ -61,7 +60,7 @@ export function HeroSection({ onOpenModal }: HeroSectionProps) {
               <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
               <circle cx="12" cy="10" r="3" />
             </svg>
-            <span>Based in Ghana</span>
+            <span>Senchi, Akosombo • Eastern Region, Ghana</span>
           </motion.div>
 
           <div className="hero-headline-row">
@@ -130,17 +129,17 @@ export function HeroSection({ onOpenModal }: HeroSectionProps) {
           transition={{ duration: 0.9, delay: 0.48, ease: LUXURY_EASE }}
           whileHover={{ y: -6, scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
-          onClick={() => onOpenModal('booking', 'Courtyard Sanctuary')}
-          aria-label="Explore Courtyard Sanctuary Suite"
+          onClick={() => onOpenModal('booking', 'Executive Suite')}
+          aria-label="Explore the Executive Suite"
         >
           <div className="hero-floating-img-wrap">
             <img
-              src="/assets/luxury-suite.jpg"
-              alt="Sunlit sanctuary suite at Villa Rio"
+              src="/photos/img_1760.jpg"
+              alt="Villa Rio Boutique Hotel exterior"
             />
           </div>
           <span className="hero-floating-caption">
-            &ldquo;Views Worth Remembering&rdquo;
+            &ldquo;Privacy. Comfort. Security.&rdquo;
           </span>
         </motion.button>
       </motion.div>

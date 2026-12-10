@@ -2,27 +2,26 @@
 
 import { motion } from 'framer-motion';
 import { SUITES } from '@/data/hotelData';
+import { useSite } from './SiteShell';
 import {
   FadeUp,
   StaggerGroup,
   staggerItemVariants,
 } from './MotionPrimitives';
 
-interface SuitesSectionProps {
-  onReserveSuite: (suiteName: string) => void;
-}
-
-export function SuitesSection({ onReserveSuite }: SuitesSectionProps) {
+export function SuitesSection() {
+  const { openModal } = useSite();
+  const onReserveSuite = (suiteName: string) => openModal('booking', suiteName);
   return (
     <section id="rooms" className="section suites-section">
       <div className="container">
         <FadeUp className="section-header">
           <span className="pill-badge">01 / ROOMS &amp; SUITES</span>
-          <h2 className="section-title">Curated Suites &amp; Sanctuaries</h2>
+          <h2 className="section-title">Private Rooms &amp; Suites</h2>
           <p className="section-desc">
-            Designed with hand-troweled lime plaster, travertine stone, and private arched
-            loggias, each suite at Villa Rio Boutique Hotel is a quiet retreat bathed in
-            natural light.
+            All rooms at Villa Rio Boutique Hotel are ensuite with modern amenities, garden
+            views, hot and cold showers, and a serene, private atmosphere. Rates include
+            taxes and continental breakfast.
           </p>
         </FadeUp>
 
@@ -50,7 +49,7 @@ export function SuitesSection({ onReserveSuite }: SuitesSectionProps) {
                   whileTap={{ scale: 0.98 }}
                   onClick={() => onReserveSuite(suite.name)}
                 >
-                  Reserve Suite
+                  Book This Room
                 </motion.button>
               </div>
             </motion.article>

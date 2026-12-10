@@ -58,6 +58,10 @@ a {
   margin: 0 auto;
 }
 
+.subpage-wrap {
+  padding-top: 72px;
+}
+
 /* =====================================================
    TOP NAVIGATION BAR
 ===================================================== */
@@ -1172,5 +1176,328 @@ a.contact-detail-value:hover {
   .footer-bottom {
     flex-direction: column;
     gap: 8px;
+  }
+}
+
+/* =====================================================
+   LOADER, PROGRESS, MARQUEE, STATS
+===================================================== */
+.page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+}
+
+.loader-logo {
+  width: min(280px, 60vw);
+}
+
+.loader-bar {
+  width: 180px;
+  height: 2px;
+  background: rgba(20, 20, 19, 0.1);
+  overflow: hidden;
+  border-radius: 999px;
+}
+
+.loader-bar span {
+  display: block;
+  height: 100%;
+  background: #c89d3c;
+  transform-origin: left;
+}
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #c89d3c, #e8c36e);
+  transform-origin: left;
+  z-index: 150;
+}
+
+.marquee {
+  overflow: hidden;
+  padding: 18px 0;
+  background: var(--bg-light);
+}
+
+.marquee-track {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  animation: marquee-scroll 55s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-track img {
+  height: 170px;
+  width: 250px;
+  object-fit: cover;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+@keyframes marquee-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.stats-strip {
+  background: var(--bg-dark);
+  color: var(--text-light);
+  padding: 56px 0;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  text-align: center;
+}
+
+.stat strong {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  letter-spacing: -0.02em;
+  color: #e8c36e;
+}
+
+.stat span {
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  color: rgba(247, 246, 242, 0.7);
+}
+
+/* =====================================================
+   PHOTO GALLERY
+===================================================== */
+.photo-gallery-section {
+  background: var(--bg-light);
+}
+
+.gallery-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 40px;
+}
+
+.filter-chip {
+  position: relative;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(20, 20, 19, 0.2);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-dark);
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.filter-chip.active {
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.filter-chip-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: #141413;
+}
+
+.filter-chip-label {
+  position: relative;
+  z-index: 1;
+}
+
+.filter-chip em {
+  font-style: normal;
+  opacity: 0.55;
+  margin-left: 4px;
+}
+
+.masonry {
+  columns: 4 260px;
+  column-gap: 16px;
+}
+
+.masonry-item {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin-bottom: 16px;
+  break-inside: avoid;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg-muted);
+  cursor: zoom-in;
+}
+
+.masonry-item img {
+  width: 100%;
+  height: auto;
+  transition: transform 0.7s ease;
+}
+
+.masonry-item:hover img {
+  transform: scale(1.06);
+}
+
+.masonry-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 36px 14px 12px;
+  background: linear-gradient(to top, rgba(16, 16, 14, 0.82), transparent);
+  color: #ffffff;
+  font-size: 0.8rem;
+  text-align: left;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.masonry-caption span {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #e8c36e;
+  margin-bottom: 2px;
+}
+
+.masonry-item:hover .masonry-caption {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.gallery-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(10, 10, 9, 0.92);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.viewer-figure {
+  margin: 0;
+  max-width: min(1100px, 92vw);
+  cursor: grab;
+}
+
+.viewer-figure img {
+  max-width: 100%;
+  max-height: 78vh;
+  border-radius: 12px;
+  margin: 0 auto;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.7);
+  user-select: none;
+}
+
+.viewer-figure figcaption {
+  margin-top: 14px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.88rem;
+}
+
+.viewer-figure figcaption span {
+  color: #e8c36e;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-right: 8px;
+}
+
+.viewer-figure figcaption em {
+  display: block;
+  margin-top: 4px;
+  font-style: normal;
+  font-size: 0.74rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.viewer-btn {
+  position: absolute;
+  z-index: 2;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-size: 1.8rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.viewer-btn:hover {
+  background: rgba(255, 255, 255, 0.26);
+  transform: scale(1.08);
+}
+
+.viewer-close {
+  top: 22px;
+  right: 24px;
+}
+
+.viewer-prev {
+  left: 24px;
+  top: 50%;
+  margin-top: -25px;
+}
+
+.viewer-next {
+  right: 24px;
+  top: 50%;
+  margin-top: -25px;
+}
+
+@media (max-width: 768px) {
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .marquee-track img {
+    height: 120px;
+    width: 180px;
+  }
+
+  .viewer-prev,
+  .viewer-next {
+    top: auto;
+    bottom: 24px;
+    margin-top: 0;
+  }
+
+  .masonry {
+    columns: 2 150px;
+    column-gap: 10px;
   }
 }

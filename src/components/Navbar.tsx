@@ -1,6 +1,8 @@
 'use client';
 
 import { AnimatePresence, motion } from 'framer-motion';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { NAV_ITEMS } from '@/data/hotelData';
 import { BrandMonogram } from './BrandMonogram';
@@ -11,35 +13,31 @@ interface NavbarProps {
 }
 
 export function Navbar({ onOpenModal }: NavbarProps) {
+  const pathname = usePathname();
+  const isHome = pathname === '/';
   const [scrolled, setScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState<string>('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      const heroEl = document.getElementById('home');
-      const heroHeight = heroEl ? heroEl.offsetHeight - 80 : 520;
-      setScrolled(window.scrollY > heroHeight);
-
-      const scrollPos = window.scrollY + 200;
-      let current = '';
-      for (const item of NAV_ITEMS) {
-        const el = document.getElementById(item.id);
-        if (el && scrollPos >= el.offsetTop) {
-          current = item.id;
-        }
-      }
-      setActiveSection(current);
+      const hero = document.getElementById('home');
+      const threshold = hero ? hero.offsetHeight - 80 : 40;
+      setScrolled(window.scrollY > threshold);
     };
-
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [pathname]);
+
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [pathname]);
+
+  const solid = scrolled || !isHome;
 
   return (
     <motion.nav
-      className={`site-nav${scrolled ? ' is-scrolled' : ''}`}
+      className={`site-nav${solid ? ' is-scrolled' : ''}`}
       aria-label="Primary Navigation"
       initial={{ y: -24, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
@@ -61,20 +59,20 @@ export function Navbar({ onOpenModal }: NavbarProps) {
             </span>
           </button>
 
-          <a
-            href="#home"
+          <Link
+            href="/"
             className="nav-brand"
             aria-label="Villa Rio Boutique Hotel Home"
           >
             <BrandMonogram />
-          </a>
+          </Link>
         </div>
 
         <div className="nav-links" role="menubar">
           {NAV_ITEMS.map((item) => {
-            const isActive = activeSection === item.id;
+            const isActive = pathname.startsWith(item.href);
             return (
-              <a
+              <Link
                 key={item.id}
                 href={item.href}
                 className={`nav-link${isActive ? ' active' : ''}`}
@@ -88,7 +86,7 @@ export function Navbar({ onOpenModal }: NavbarProps) {
                     transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                   />
                 )}
-              </a>
+              </Link>
             );
           })}
         </div>
@@ -106,7 +104,6 @@ export function Navbar({ onOpenModal }: NavbarProps) {
         </div>
       </div>
 
-      {/* Animated Mobile / Quick Drawer */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
@@ -117,18 +114,26 @@ export function Navbar({ onOpenModal }: NavbarProps) {
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.32, ease: LUXURY_EASE }}
           >
+            <motion.div
+              initial={{ opacity: 0, x: -10 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.28 }}
+            >
+              <Link href="/" className="drawer-link">
+                HOME
+              </Link>
+            </motion.div>
             {NAV_ITEMS.map((item, idx) => (
-              <motion.a
+              <motion.div
                 key={item.id}
-                href={item.href}
-                className="drawer-link"
                 initial={{ opacity: 0, x: -10 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: idx * 0.05, duration: 0.28 }}
-                onClick={() => setMobileMenuOpen(false)}
+                transition={{ delay: (idx + 1) * 0.05, duration: 0.28 }}
               >
-                {item.label}
-              </motion.a>
+                <Link href={item.href} className="drawer-link">
+                  {item.label}
+                </Link>
+              </motion.div>
             ))}
             <button
               type="button"

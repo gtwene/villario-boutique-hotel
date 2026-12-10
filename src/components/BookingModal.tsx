@@ -93,8 +93,8 @@ export function BookingModal({
             </h3>
             <p className="modal-intro">
               {isContact
-                ? 'Reach our concierge team directly for dining reservations, airport transfers, or private inquiries.'
-                : 'Our reservations are handled personally by our concierge. Choose a suite below and reach out via WhatsApp, phone, or email.'}
+                ? 'Reach our team directly for event enquiries, dining, airport transfers, or any question about your stay.'
+                : 'Reservations are handled personally. Choose a room below and reach us via WhatsApp, phone, or email. Payment is made as you book (cash, MoMo or bank transfer).'}
             </p>
 
             {!isContact && (
@@ -164,7 +164,7 @@ export function BookingModal({
               </div>
 
               <div className="contact-detail-row">
-                <span className="contact-detail-label">CONCIERGE HOURS</span>
+                <span className="contact-detail-label">CONTACT HOURS</span>
                 <span className="contact-detail-value">
                   {CONCIERGE_CONTACT.hours}
                 </span>
