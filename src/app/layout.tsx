@@ -5,6 +5,7 @@ import {
   Plus_Jakarta_Sans,
 } from 'next/font/google';
 import Script from 'next/script';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 import './globals.css';
 import { SiteShell } from '@/components/SiteShell';
 
@@ -89,6 +90,7 @@ export default function RootLayout({
           `}
         </Script>
         <SiteShell>{children}</SiteShell>
+        <SpeedInsights />
       </body>
     </html>
   );
